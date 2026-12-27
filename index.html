@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Pragya Sinha, backend-focused full-stack engineer building LLM pipelines at Suki.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Pragya Sinha - Software Engineer</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#001011;--paper:#f4f4f6;--sea:#0081af;--sun:#ff6f59;--shade:#31044e;--bg:var(--paper);--fg:var(--ink);color-scheme:light}
+:root.dark{--bg:var(--ink);--fg:var(--paper);color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Helvetica Neue",Arial,sans-serif}
+::selection{color:var(--ink);background:var(--sun)}
+button,a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;gap:7px;border:0;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button:hover,a:hover{text-decoration:underline 3px var(--sun);text-underline-offset:6px}
+:focus-visible{outline:3px solid var(--sea);outline-offset:-3px}
+.shell{margin:0 4vw;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer,nav,.row{display:flex;align-items:center;gap:clamp(16px,3vw,60px)}
+header,footer,.row{justify-content:space-between}
+header,footer,.mono,.action{font:bold 14px/1.35 "Courier New",monospace;letter-spacing:.015em}
+header,footer{padding:12px 0;border-bottom:2px solid}
+footer{border:0;border-top:2px solid}
+.logo{gap:0;font:bold 32px/1 Arial;letter-spacing:-3px}
+.logo b{color:var(--sun)}
+#theme:before{content:"◐";font:26px Arial}
+#menu,dialog:not([open]),[hidden]{display:none}
+main{display:flex;flex-direction:column;position:relative}
+article{padding:clamp(30px,5vh,78px) 0 0;z-index:1;pointer-events:none}
+article>*{pointer-events:auto}
+.tag{display:flex;align-items:center;gap:10px;text-transform:uppercase}
+.tag:before{content:"";width:11px;height:11px;background:var(--sun);flex:none}
+h1{font-size:min(11vw,200px);line-height:.89;letter-spacing:-.065em;margin:.15em 0 .24em -.054em}
+h1 span{display:inline-block}
+h1{transform-origin:left;transition:transform .55s cubic-bezier(.2,1.9,.45,1)}
+h1 i{display:inline-block;width:.14em;height:.14em;background:var(--sun);margin-left:.08em}
+@media(hover:hover){h1:hover{transform:scaleX(1.035)}}
+.intro{display:flex;align-items:baseline;gap:4vw;padding-right:0}
+h2{font-size:clamp(21px,2.05vw,40px);letter-spacing:-.052em;line-height:1.15;margin:0}
+.intro p{text-wrap:balance;max-width:33ch;font-size:clamp(22px,2.25vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:0}
+#landscape{position:relative;flex:1;min-height:clamp(295px,27vw,620px);overflow:hidden}
+canvas{position:absolute;width:100%;height:100%}
+#motion:before{content:"Ⅱ";font:900 17px Arial}
+#motion.still:before{content:"▷"}
+dialog{margin:0 0 0 auto;width:min(600px,96vw);max-width:none;height:100%;max-height:none;padding:0 clamp(20px,4vw,52px) 40px;background:var(--bg);color:var(--fg);border:0;border-left:2px solid;box-shadow:-8px 0 var(--shade);overscroll-behavior:contain}
+dialog::backdrop{background:none}
+body:has(dialog[open]){overflow:hidden}
+.row{border-bottom:2px solid;padding:10px 0;background:var(--bg);position:sticky;top:0;z-index:1}
+dialog h2{font-size:clamp(38px,6vw,68px);margin:28px 0}
+dialog h3{font-size:22px;letter-spacing:-.04em;line-height:1.2;margin:26px 0 10px}
+dialog h4{margin:22px 0 5px}
+dialog p{margin:8px 0 16px}
+dialog section+section{border-top:1px solid;margin-top:24px}
+.action{color:var(--ink);background:var(--sun);padding:10px 14px}
+.action:hover{ text-decoration-color:var(--ink)}
+#close{font:22px Arial}
+#work ol{list-style:none;padding:0 0 0 21px;margin-left:6px;border-left:1px solid}
+#work li{position:relative;padding:0 0 24px}
+#work li:before{content:"";position:absolute;left:-27px;top:4px;width:11px;height:11px;background:var(--sun)}
+#work h3{margin:8px 0 4px}
+#work p{margin:8px 0 0}
+#projects section+section{padding-top:22px}
+#projects h3{margin:10px 0}
+#projects a,.contacts a{text-decoration:underline;text-decoration-color:var(--sea);text-underline-offset:4px}
+#projects a:hover,.contacts a:hover{text-decoration-color:var(--sun)}
+#projects button:disabled{color:inherit;cursor:not-allowed;border:1px dashed;padding:0 12px;text-decoration:none}
+.contacts{display:flex;align-items:center;gap:8px;font-size:14px}
+#resume .contacts{margin:-10px 0 6px}
+#resume section>p{margin:6px 0}
+#links button{display:flex;width:100%;justify-content:space-between;font-size:30px;letter-spacing:-.05em;border-bottom:1px solid;padding:14px 0}
+@media(max-width:850px){
+  .intro{display:block;padding:0}
+  .intro p{margin-top:18px;max-width:32ch}
+  h1{font-size:min(20vw,clamp(76px,13svh,122px));margin:.25em 0}
+  h1 span{display:block;width:fit-content}
+  #landscape{min-height:clamp(218px,31svh,400px)}
+  header,footer,.mono{font-size:13px}
+}
+@media(max-width:540px){
+  header,footer{padding:6px 0}
+  header nav{display:none}
+  #menu{display:inline-flex}
+  .logo{font-size:28px}
+  .tag{font-size:clamp(11px,3.2vw,13px)}
+  dialog{width:100%;border:0;box-shadow:none}
+  footer,footer nav{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){h1{transition:none}h1:hover{transform:none}}
+header nav{gap:clamp(14px,2.2vw,36px)}
+.intro h2{font-size:clamp(19px,1.7vw,32px);letter-spacing:-.035em}
+.intro small{display:block;font:normal .8em/1.4 Arial;letter-spacing:0;margin-top:4px}
+footer nav{gap:14px}
+footer a:hover{transform:translateY(-2px)}
+footer svg{width:25px;height:25px;fill:currentColor}
+
+.dark #theme:before{content:"◑"}
+#motion:before{font-size:22px}
+#resume ul{padding-left:1.15em}
+#resume li{margin:8px 0}
+#resume li::marker{color:var(--sea)}
+@media print{
+  .shell,dialog .row,dialog button{display:none!important}
+  body:has(dialog[open]){overflow:visible}
+  dialog[open]{position:static;border:none;box-shadow:none;width:auto;height:auto;overflow:visible;padding:0;background:#f4f4f6;color:#001011}
+  h3,h4{break-after:avoid}
+}
+/* Continuous scroll layout */
+:root{--head:70px;--rail:clamp(64px,13svh,142px);--foot:70px}
+html{scroll-padding-bottom:var(--foot);scroll-padding-top:calc(var(--head) + var(--rail));scroll-behavior:smooth}
+.shell{display:block;padding-bottom:var(--foot)}
+header,footer{z-index:6;background:var(--bg)}
+header{position:sticky;top:0;height:var(--head)}
+footer{position:fixed;inset:auto 4vw 0;height:var(--foot);min-height:0}
+main{min-height:calc(100svh - var(--head) - var(--foot))}
+#slot{flex:1;min-height:clamp(218px,31svh,400px)}
+#landscape{position:fixed;left:4vw;width:92vw;min-height:0;background:var(--bg);z-index:4;pointer-events:none}
+header a[aria-current]{text-decoration:underline 3px var(--sun);text-underline-offset:6px}
+#next{position:absolute;left:50%;transform:translateX(-50%);gap:10px;white-space:nowrap}
+#next svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6}
+#progress{stroke:var(--sun);stroke-width:4;transform:rotate(-90deg);transform-origin:center}
+#next:hover svg,#next:focus-visible svg{background:var(--sun);color:var(--ink);border-radius:50%}
+#next.pop svg{animation:pop .55s ease-out}
+@keyframes pop{40%{transform:translateY(-9px);background:var(--sun);border-radius:50%;color:var(--ink)}}
+.chapter{display:grid;grid-template-columns:34% 1fr;gap:4vw;border-top:2px solid;padding:clamp(30px,6vh,80px) 2vw 9vh;min-height:calc(100svh - var(--head) - var(--rail) - var(--foot));align-items:start}
+.chapter>div{min-width:0;max-width:720px}
+.chapter .title{position:sticky;top:calc(var(--head) + var(--rail) + 30px)}
+.title h2{font-size:clamp(38px,5vw,100px);letter-spacing:-.075em;line-height:.99;margin:18px 0 25px}
+.copy{font-size:clamp(16px,1.32vw,21px);line-height:1.5}
+.copy p{margin:0 0 1.1em}
+.copy h3{font-size:1.55em;line-height:1.1;letter-spacing:-.04em;margin:.6em 0}
+.copy h4{font-size:1.12em;margin:24px 0 4px}
+.copy section+section{border-top:1px solid;margin-top:30px;padding-top:18px}
+.copy>section:first-child h3{margin-top:0}
+#about p:first-child{font-size:clamp(26px,2.6vw,50px);line-height:1.15;letter-spacing:-.045em;font-weight:bold}
+#projects .copy h3{margin-top:14px}
+#work ol{margin-top:0}
+#work li+li{padding-top:16px}
+#work li+li:before{top:20px}
+#links a{display:flex;font-size:28px;border-bottom:1px solid;padding:12px}
+@media(max-width:850px){
+:root{--rail:clamp(52px,10svh,88px)}
+.chapter{display:block;min-height:auto;padding:28px 0 48px}
+.chapter .title{position:static;margin-bottom:24px}
+.title h2{margin:10px 0 18px;font-size:clamp(36px,8vw,56px)}
+#about p:first-child{font-size:25px}
+}
+@media(max-width:540px){
+:root{--head:58px;--foot:60px}
+footer nav{gap:0}#next{left:56%;gap:5px;font-size:12px}#next svg{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#next.pop svg{animation:none}}
+@media print{.shell,#resume{display:block!important}header,footer,main,.chapter:not(#resume),#download{display:none!important}#resume .title{position:static}}
+</style>
+</head>
+<body>
+<div class="shell" id="home">
+<header>
+<a class="logo" href="#home" aria-label="Pragya Sinha home">PRS<b>.</b></a>
+<nav aria-label="Portfolio"><a href="#about">About</a><a href="#resume">Resume</a><a href="#work">Work</a><a href="#projects">Projects</a></nav>
+<button id="menu" data-panel="links">Menu ＋</button>
+<button id="theme" aria-label="Switch theme"></button>
+</header>
+<main>
+<article>
+<div class="mono tag">Backend-focused full-stack engineer</div>
+<h1><span>Pragya</span> <span>Sinha<i></i></span></h1>
+<div class="intro"><h2>Software Engineer II<small>at suki.ai</small></h2>
+<p>I build AI systems, from backend infrastructure to agentic workflows.</p></div>
+</article>
+<div aria-hidden="true" id="measure" style="position:absolute;height:var(--rail);visibility:hidden"></div><div id="slot"></div><div id="landscape" aria-hidden="true"><canvas></canvas></div>
+</main>
+<section class="chapter" id="about"><div class="title"><div class="tag mono">01 / 04</div><h2>About me</h2></div><div class="copy">
+<p>I’m Pragya, a backend-focused full-stack engineer working on applied AI and distributed systems.</p>
+<p>Most of my work today involves building and optimizing LLM pipelines, designing evaluation frameworks, and making AI systems faster, more reliable and less expensive to run.</p>
+<p>I’ve worked on semiconductor firmware, logistics, healthcare and developer tools. I particularly enjoy solving problems where backend design changes what people can do, like giving clinical teams a way to test prompt fixes themselves.</p>
+<a class="action" href="#work">Explore my work &gt;&gt;</a></div></section>
+<section class="chapter" id="resume"><div class="title"><div class="tag mono">02 / 04</div><h2>Resume</h2>
+<button id="download" class="action">Download Resume.PDF</button>
+<p id="message" role="status"></p>
+<button hidden id="print">Print / Save as PDF</button>
+</div><div class="copy"><section><h3>Pragya Sinha</h3>
+<nav class="contacts" aria-label="Resume contacts"><a href="mailto:pragya.rs13@gmail.com">Email</a> | <a href="https://www.linkedin.com/in/pragya-r-sinha" target="_blank" rel="noreferrer">LinkedIn</a> | <a href="https://github.com/pragya-rs13" target="_blank" rel="noreferrer">GitHub</a></nav>
+<p>Backend-focused full-stack engineer building AI applications and distributed systems with gRPC and Pub/Sub.</p>
+</section>
+<section><h3>Experience</h3>
+<h4>Suki · Software Engineer II</h4><div class="mono">Oct 2025 - Present</div>
+<ul>
+<li>Redesigned and optimized a production LLM pipeline for clinical documentation through systematic experimentation with model behavior and inference strategies, reducing generation costs by approximately 60% while preserving clinical quality.</li>
+<li>Designed and built a release workflow that let teams ship prompt updates independently of application releases, increasing delivery from about one update per sprint to several in a week.</li>
+<li>Redefined success metrics and separated model and backend latency so teams could compare pipeline versions and report performance to stakeholders each week.</li>
+<li>Automated quality checks for prompt changes, giving engineering, product and clinical teams a consistent way to evaluate results before release.</li>
+<li>Built a sandbox for non-engineers to test prompts and check output quality. Adopted company-wide, it helped teams identify a prompt fix in one week instead of a sprint to a month.</li>
+</ul>
+<h4>Goalist India Technologies Pvt. Ltd. · Software Engineer II</h4><div class="mono">Nov 2023 - Jul 2025</div>
+<ul>
+<li>Boosted monthly onboarding by 30% to 20 clinics by developing end-to-end React and Django features, optimizing legacy APIs and writing fault-tolerant data migration scripts for a dental SaaS platform.</li>
+<li>Built the backend for Samurai, an AI interview platform, from scheduling and agent orchestration to submission validation, scoring, notifications and recruiter dashboards. Over 70% of client feedback was positive.</li>
+<li>Secured a contract renewal and contributed 10% of revenue by building backend services, CI/CD pipelines and React features for a freelance job portal.</li>
+<li>Drove 40% of company revenue by building automated crawlers and ETL jobs with integrated CI/CD.</li>
+<li>Enabled daily releases instead of monthly deployments by refactoring a legacy monolith into domain-driven modules and building a CI/CD pipeline, reducing deployment time from 50 to 10 minutes.</li>
+</ul>
+<h4>Porter (Smartshift Logistics Pvt. Ltd.) · Software Engineer I</h4><div class="mono">May 2022 - Oct 2023</div>
+<ul>
+<li>Achieved 30%+ feature adoption and 90%+ usage uplift across 2M+ customers by developing and contributing to the staggered rollout of post-order payment and doorstep delivery features.</li>
+<li>Contributed to 5.8% revenue growth and improved CSAT by 93% by optimizing order and partner reallocation flows and building fare transparency features.</li>
+<li>Reduced cancellation API latency from 5 seconds to 200 ms by optimizing data access. Improved uptime from 95.5% to 98% by refactoring backend APIs and creating diagnostic playbooks.</li>
+<li>Enabled feature adoption tracking by building an analytics pipeline using AWS Lambda, Kinesis, S3 and Redshift Spectrum.</li>
+</ul>
+<h4>Samsung Semiconductor India Research · Tech Associate Intern</h4><div class="mono">Aug 2021 - May 2022</div>
+<ul>
+<li>Improved test automation and reliability by building a PyQt5 tool for integrated testing of prototype sensors.</li>
+<li>Enhanced the autofocus module of Samsung’s 200 MP Galaxy sensor by optimizing firmware in C/C++.</li>
+</ul>
+</section>
+<section><h3>Technical skills</h3>
+<ul>
+<li>Languages: Python, Kotlin, Go, Java, Ruby, JavaScript, C/C++</li>
+<li>Backend: Django, FastAPI, Spring Boot, Ktor, Ruby on Rails</li>
+<li>AI and LLMs: LiteLLM, Gemini, prompt engineering, automated evaluation, agentic workflows</li>
+<li>Architecture: Distributed systems, microservices, gRPC, REST, Pub/Sub, domain-driven design</li>
+<li>Infrastructure: Kubernetes, Docker, Helm, Argo CD, AWS, GCP</li>
+<li>Data: PostgreSQL, MySQL, DynamoDB, BigQuery</li>
+<li>Observability: OpenTelemetry, Prometheus, Grafana</li>
+<li>Frontend: React, HTML, CSS</li>
+</ul>
+</section>
+<section><h3>Education</h3>
+<p>B.E. (Hons) Electrical and Electronics Engineering and M.Sc. Biological Sciences</p>
+<p>BITS Pilani · 2017 - 2022</p>
+</section></div></section>
+<section class="chapter" id="work"><div class="title"><div class="tag mono">03 / 04</div><h2>Engineering highlights</h2></div><div class="copy">
+<ol>
+<li><div class="mono">Nov 2026</div><h3>Optimizing LLM inference costs</h3><strong>Suki</strong>
+<p>I led an effort to reduce the cost of running LLM-powered clinical documentation at scale. I explored alternative generation strategies, refined model behavior and evaluated the trade-offs between cost, latency and output quality.</p>
+<p>The resulting pipeline reduced generation costs by approximately 60% while maintaining clinical quality, making the system more economical to operate at scale.</p></li>
+<li><div class="mono">Sep - Nov 2026</div><h3>Measuring performance across pipeline versions</h3><strong>Suki</strong>
+<p>I redefined how we measure pipeline success and separated model latency from backend processing time. The team used these metrics to compare versions and share a weekly performance dashboard with stakeholders.</p></li>
+<li><div class="mono">Aug 2026</div><h3>Faster prompt releases</h3><strong>Suki</strong>
+<p>Even a small change to a prompt had to wait for the next application release. I redesigned the release workflow so teams could ship prompt changes independently. I also automated quality checks to help reviewers spot regressions before a change reached production.</p>
+<p>Teams went from shipping about one update per sprint to shipping several in a single week.</p></li>
+<li><div class="mono">Nov 2023 - Jul 2025</div><h3>Samurai</h3><strong>Goalist India Technologies</strong>
+<p>I built the backend for Samurai, an AI-assisted developer interview platform. It scheduled meetings, orchestrated the interviewing agents, validated submissions and scored responses. I also built the services that sent status updates and powered recruiter dashboards. Over 70% of client feedback was positive.</p></li>
+<li><div class="mono">May 2022 - Oct 2023</div><h3>Faster order cancellations</h3><strong>Porter</strong>
+<p>I changed how the cancellation API retrieved data, cutting response time from five seconds to 200 milliseconds.</p></li>
+</ol></div></section>
+<section class="chapter" id="projects"><div class="title"><div class="tag mono">04 / 04</div><h2>Projects</h2></div><div class="copy">
+<section><div class="tag mono">Python / FastAPI / Gemini</div>
+<h3>XL Semantic Search</h3><p>Search Excel workbooks in plain language. This experimental search engine expands a query, works through the spreadsheet in chunks and ranks relevant formulas and business concepts.</p>
+<a href="https://github.com/pragya-rs13/xl-semantic-search" target="_blank" rel="noreferrer">View on GitHub</a></section>
+<section><div class="tag mono">Kotlin / Jetpack Compose / SQLite</div>
+<h3>Crimson Calendar</h3><p>A menstrual cycle and wellness app designed around privacy, security and ownership of personal data.</p>
+<p><button disabled>Download APK · Coming soon</button></p></section>
+<section><div class="tag mono">Python / Multithreading</div>
+<h3>Crimson Logger</h3><p>A lightweight logging library built from scratch, with configurable log levels, asynchronous writes, extensible sinks and automatic file rotation.</p>
+<a href="https://github.com/pragya-rs13/crimson_logger" target="_blank" rel="noreferrer">View on GitHub</a></section>
+<section><div class="tag mono">Python / OpenAI</div>
+<h3>CrimsonScribe</h3><p>Turn YouTube videos into structured Markdown notes. CrimsonScribe extracts the audio, transcribes it and organizes the material for later review.</p>
+<a href="https://github.com/pragya-rs13/ok-buddy-note-md" target="_blank" rel="noreferrer">View on GitHub</a></section>
+<section><div class="tag mono">JavaScript / Canvas / CSS</div>
+<h3>Vapour Terrain</h3><p>An experiment in minimalist web design and procedural animation. The landscape, interactions and downloadable résumé live inside a single self-contained HTML file.</p>
+<p><strong>You’re looking at it.</strong></p><p>Press Space to pause or resume. Hold the left or right arrow to slow down or speed up the waves.</p></section></div></section>
+
+<footer><nav aria-label="Profile"><a href="https://www.linkedin.com/in/pragya-r-sinha" rel="noreferrer" target="_blank" aria-label="LinkedIn" title="LinkedIn">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h20q2 0 2 2v20q0 2-2 2H2q-2 0-2-2V2q0-2 2-2ZM4 9h3.4v11H4Zm1.7-5.5a2 2 0 1 0 0 4 2 2 0 1 0 0-4ZM10 9v11h3.4v-5.6c0-3.3 4-3.4 4-.1V20h3.4v-6.3c0-5.2-4.8-6.1-7.5-3.3V9Z"/></svg></a>
+<a id="github" href="https://github.com/pragya-rs13" rel="noreferrer" target="_blank" aria-label="GitHub" title="GitHub">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .4A11.8 11.8 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .4Z"/></svg></a></nav>
+<a href="#about" id="next"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle id="progress" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="0 100"/><path id="arrow" d="M22 12V31M14 23L22 31L30 23"/></svg><span>About</span></a>
+<button id="motion" aria-label="Pause animation" aria-keyshortcuts="Space ArrowLeft ArrowRight"></button></footer>
+</div>
+<dialog aria-labelledby="panelTitle">
+<div class="row mono"><span>PRS / <span id="sectionName"></span></span><button id="close" aria-label="Close" autofocus>✕</button></div>
+<h2 id="panelTitle"></h2>
+<div id="links" data-title="Menu">
+<a href="#about">About</a><a href="#resume">Resume</a><a href="#work">Work</a><a href="#projects">Projects</a>
+</div>
+
+</dialog>
+<script>
+'use strict'
+const $ = selector => document.querySelector(selector)
+const panel = $('dialog')
+const scheme = matchMedia('(prefers-color-scheme: dark)')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const canvas = $('canvas')
+const slot = $('#slot'), scene = $('#landscape'), header = $('header'), next = $('#next')
+const chapters = [...document.querySelectorAll('.chapter')]
+const anchors = [...header.querySelectorAll('nav a')]
+let previous = -1
+function track(){
+  const box = slot.getBoundingClientRect()
+  const top = Math.max(header.offsetHeight,box.top)
+  const rail = document.getElementById("measure").offsetHeight
+  scene.style.top = top+'px'
+  scene.style.height = Math.max(rail,box.bottom-top)+'px'
+  const edge = header.offsetHeight+rail
+  let current = chapters.filter(el=>el.getBoundingClientRect().top<=edge+35).length-1
+  const range = document.documentElement.scrollHeight-innerHeight
+  if(scrollY>=range-2) current = chapters.length-1
+  $('#progress').setAttribute('stroke-dasharray',Math.max(0,Math.min(100,100*scrollY/range))+' 100')
+  if(previous===current)return
+  previous=current
+  anchors.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+  const destination=anchors[current+1]
+  next.href=destination?.hash || '#home'
+  $('#next span').textContent=destination?.textContent || 'Top'
+  $('#arrow').setAttribute('transform',destination?'':'rotate(180 22 22)')
+  next.classList.remove('pop')
+  requestAnimationFrame(()=>next.classList.add('pop'))
+}
+track()
+window.addEventListener('scroll',track,{passive:true})
+window.addEventListener('resize',track)
+window.addEventListener('pageshow',track)
+window.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowDown'||panel.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+  if(scrollY<slot.offsetHeight && previous===-1){
+    e.preventDefault()
+    if(!e.repeat)next.click()
+  }
+})
+const ctx = canvas.getContext('2d')
+let dark = scheme.matches, paused = reduced.matches, visible = true
+let width, height, sunSize, frame, last = 0, time = 0
+
+// Paint the sun once per resize. The moving grid uses three batches of dots.
+const sun = document.createElement('canvas')
+function resize(){
+  width = canvas.clientWidth
+  height = canvas.clientHeight
+  const scale = Math.min(devicePixelRatio, 2)
+  canvas.width = width * scale
+  canvas.height = height * scale
+  ctx.setTransform(scale,0,0,scale,0,0)
+  const r = Math.min(height*.28,width*(width<780 ? .15 : .086))
+  sunSize = 2*r
+  sun.width = sun.height = Math.ceil(2*r*scale)
+  const pen = sun.getContext('2d')
+  pen.scale(scale,scale)
+  pen.fillStyle = '#ff6f59'
+  pen.arc(r,r,r,0,2*Math.PI)
+  pen.fill()
+  for(let y=r;y<2*r;y+=5) pen.clearRect(0,y,2*r,1+3*(y-r)/r)
+  draw()
+}
+function draw(){
+  const small = width < 780
+  const size = sunSize
+  const horizon = height*.35
+  ctx.clearRect(0,0,width,height)
+  ctx.drawImage(sun,width*(small ? .57 : .73)-size/2,horizon-size/2,size,size)
+  const cols = Math.min(210,Math.floor(width/(small ? 4.5 : 7)))
+  const rows = Math.min(64,Math.floor(height/5))
+  const depth = Math.min(height*.63,width*.33)
+  const {sin,cos} = Math
+  const colors = [dark?'#f4f4f6':'#001011','#0081af',dark?'#f4f4f6':'#31044e']
+  for(let layer=0;layer<3;layer++){
+    ctx.fillStyle = colors[layer]
+    ctx.beginPath()
+    for(let j=0;j<rows;j++){
+      if((j%13===0 ? 1 : j<rows*.32 ? 2 : 0)!==layer) continue
+      const f = j/rows
+      const side = (height < 155 ? .66 : 1)*(1.12+2*f)*Math.min(1.3,width/380)
+      const base = horizon+size*.12+depth*f*.92
+      for(let i=0;i<=cols;i++){
+        const x = i/cols
+        const wave = .20*sin(10*x+3*f+time*.38)+.095*sin(21*x-6*f+time*.62)+.11*cos(5*x+8*f)
+        ctx.rect(x*width,base+depth*wave,side,side)
+      }
+    }
+    ctx.fill()
+  }
+}
+function describe(button,label,hint=''){
+  button.title = label+hint
+  button.setAttribute('aria-label',label)
+}
+let firstScroll=true
+window.addEventListener('scroll',()=>{
+  if(scrollY===0)firstScroll=true
+  if(firstScroll&&scrollY>0){
+    firstScroll=false
+    next.classList.remove('pop')
+    requestAnimationFrame(()=>next.classList.add('pop'))
+  }
+})
+const held = new Set()
+document.addEventListener('keydown',event=>{
+  if(panel.open || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+  if(event.code==='Space'){
+    if(event.target.closest('button, a')) return
+    event.preventDefault()
+    if(!event.repeat) $('#motion').click()
+  }else if(event.key==='ArrowLeft' || event.key==='ArrowRight'){
+    event.preventDefault()
+    held.add(event.key)
+  }
+})
+document.addEventListener('keyup',event=>held.delete(event.key))
+window.addEventListener('blur',()=>held.clear())
+function animate(now){
+  if(now-last>=1000/24){
+    const speed = held.size!==1 ? 1 : held.has('ArrowRight') ? 3 : .25
+    time += speed*Math.min(.06,(now-last)/1000)
+    last = now
+    draw()
+  }
+  frame = requestAnimationFrame(animate)
+}
+function syncMotion(){
+  cancelAnimationFrame(frame)
+  describe($('#motion'),paused?'Play animation':'Pause animation',' · Space · Hold ← / → to change speed')
+  $('#motion').classList.toggle('still',paused)
+  if(!paused && visible && !document.hidden && !panel.open) frame = requestAnimationFrame(animate)
+}
+function theme(){
+  document.documentElement.classList.toggle('dark',dark)
+  describe($('#theme'),dark?'Switch to light mode':'Switch to dark mode')
+  draw()
+}
+resize()
+theme()
+syncMotion()
+new ResizeObserver(resize).observe(canvas)
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(canvas)
+document.addEventListener('visibilitychange',syncMotion)
+$('#theme').onclick = ()=>{dark=!dark;theme()}
+scheme.onchange = ()=>{dark=scheme.matches;theme()}
+$('#motion').onclick = ()=>{paused=!paused;syncMotion()}
+reduced.onchange = ()=>{paused=reduced.matches;syncMotion()}
+
+document.querySelectorAll('[data-panel]').forEach(button=>{
+  button.onclick = ()=>{
+    const content = document.getElementById(button.dataset.panel)
+    panel.querySelectorAll('[data-title]').forEach(el=>el.hidden=el!==content)
+    held.clear()
+    $('#sectionName').textContent = content.dataset.title
+    $('#panelTitle').textContent = content.dataset.title
+    if(!panel.open) panel.showModal()
+    panel.scrollTop = 0
+    $('#close').focus()
+    syncMotion()
+  }
+})
+$('#links').onclick=e=>{if(e.target.closest('a'))panel.close()}
+$('#close').onclick = ()=>panel.close()
+panel.onclose = syncMotion
+$('#print').onclick = ()=>window.print()
+
+// Versioned, gzip-compressed PDF. The content is public and is not encrypted.
+const resume = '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'
+$('#download').onclick = async ()=>{
+  $('#message').textContent = ''
+  $('#print').hidden = true
+  $('#download').disabled = true
+  try{
+    const bytes = Uint8Array.from(atob(resume),c=>c.charCodeAt(0))
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+    const pdf = new Blob([await new Response(stream).arrayBuffer()],{type:'application/pdf'})
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(pdf)
+    const now = new Date()
+    const stamp = [now.getDate(),now.getMonth()+1,now.getFullYear()%100]
+      .map(n=>String(n).padStart(2,'0')).join('-')
+    link.download = 'pragya_'+stamp+'_resume.pdf'
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+  }catch{
+    $('#message').textContent = 'PDF download unavailable. Use the print dialog to save a copy.'
+    $('#print').hidden = false
+    $('#print').focus()
+  }finally{
+    $('#download').disabled = false
+    if($('#print').hidden) $('#download').focus()
+  }
+}
+</script>
+</body>
+</html>
