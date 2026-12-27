@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Pragya Sinha, backend-focused full-stack engineer building LLM pipelines at Suki.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff6f59' d='M1 40a32 32 0 1 1 62 0ZM2 43h60l-3 6H5ZM7 52h50l-5 5H12ZM17 60h30q-15 8-30 0'/%3E%3Cpath fill='%23001011' fill-rule='evenodd' d='M8 37V17h10a7 7 0 0 1 0 14h-5v6Zm5-15v4h5a2 2 0 0 0 0-4ZM27 37V17h9a7 7 0 0 1 4 13l4 7h-6l-4-6h-2v6Zm5-15v4h4a2 2 0 0 0 0-4ZM57 17v5h-8v3h5q5 0 5 5v2q0 5-5 5h-9v-5h9v-3h-5q-5 0-5-5v-2q0-5 5-5Z'/%3E%3C/svg%3E">
 <title>Pragya Sinha - Software Engineer</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#001011;--paper:#f4f4f6;--sea:#0081af;--sun:#ff6f59;--shade:#31044e;--bg:var(--paper);--fg:var(--ink);color-scheme:light}
 :root.dark{--bg:var(--ink);--fg:var(--paper);color-scheme:dark}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:ink 720ms cubic-bezier(.35,0,.25,1) both}
+@keyframes ink{
+  from{clip-path:circle(0 at var(--origin))}
+  to{clip-path:circle(var(--radius) at var(--origin))}
+}
+@supports not selector(::view-transition-new(root)){
+  @media(prefers-reduced-motion:no-preference){
+    body,header,footer,#landscape{transition:background-color .45s,color .45s}
+  }
+}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Helvetica Neue",Arial,sans-serif}
 ::selection{color:var(--ink);background:var(--sun)}
 button,a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;gap:7px;border:0;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
@@ -90,6 +102,8 @@ dialog section+section{border-top:1px solid;margin-top:24px}
 header nav{gap:clamp(14px,2.2vw,36px)}
 .intro h2{font-size:clamp(19px,1.7vw,32px);letter-spacing:-.035em}
 .intro small{display:block;font:normal .8em/1.4 Arial;letter-spacing:0;margin-top:4px}
+.intro small a{display:inline;text-decoration:underline;text-decoration-color:var(--sea);text-underline-offset:3px}
+.intro small a:hover{ text-decoration-color:var(--sun) }
 footer nav{gap:14px}
 footer a:hover{transform:translateY(-2px)}
 footer svg{width:25px;height:25px;fill:currentColor}
@@ -165,7 +179,7 @@ footer nav{gap:0}#next{left:56%;gap:5px;font-size:12px}#next svg{width:32px;heig
 <article>
 <div class="mono tag">Backend-focused full-stack engineer</div>
 <h1><span>Pragya</span> <span>Sinha<i></i></span></h1>
-<div class="intro"><h2>Software Engineer II<small>at suki.ai</small></h2>
+<div class="intro"><h2>Software Engineer II<small>at <a href="https://www.suki.ai/" target="_blank" rel="noreferrer">Suki</a></small></h2>
 <p>I build AI systems, from backend infrastructure to agentic workflows.</p></div>
 </article>
 <div aria-hidden="true" id="measure" style="position:absolute;height:var(--rail);visibility:hidden"></div><div id="slot"></div><div id="landscape" aria-hidden="true"><canvas></canvas></div>
@@ -424,7 +438,17 @@ syncMotion()
 new ResizeObserver(resize).observe(canvas)
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(canvas)
 document.addEventListener('visibilitychange',syncMotion)
-$('#theme').onclick = ()=>{dark=!dark;theme()}
+$('#theme').onclick = ({currentTarget})=>{
+  const toggle = ()=>{dark=!dark;theme()}
+  if(reduced.matches || !document.startViewTransition) return toggle()
+  const rect = currentTarget.getBoundingClientRect()
+  const x = rect.left + rect.width/2, y = rect.top + rect.height/2
+  const radius = Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+  const style = document.documentElement.style
+  style.setProperty('--origin',x+'px '+y+'px')
+  style.setProperty('--radius',Math.ceil(radius)+'px')
+  document.startViewTransition(toggle)
+}
 scheme.onchange = ()=>{dark=scheme.matches;theme()}
 $('#motion').onclick = ()=>{paused=!paused;syncMotion()}
 reduced.onchange = ()=>{paused=reduced.matches;syncMotion()}
